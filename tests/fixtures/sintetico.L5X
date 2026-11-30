@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- L5X SINTÉTICO para testes do ListaDeIO: estrutura mínima no formato do Studio 5000,
+     sem dado de cliente. Cobre ilha Festo (Data SINT[4] + UDT INT/DINT), ArmorBlock
+     (Data INT escalar), Point I/O (Data SINT[7] + UDT com SINT[]), módulo genérico com
+     cópia para a tag de saída inteira ("Mod:O") e alias direto de Point I/O. -->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="24.02" TargetName="TESTE_PLC" TargetType="Controller" ExportOptions="DecoratedData">
+<Controller Use="Target" Name="TESTE_PLC" ProcessorType="1756-L73">
+<DataTypes>
+<DataType Name="P_FESTO_TESTE" Family="NoFamily" Class="User">
+<Members>
+<Member Name="Status" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DI01" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DI02" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DI03" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DI11" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Out" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ModuleStatus" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZP_FESTO_TE0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Flag" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZP_FESTO_TE0" BitNumber="0" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="P_POINT_TESTE" Family="NoFamily" Class="User">
+<Members>
+<Member Name="I" DataType="SINT" Dimension="8" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="O" DataType="SINT" Dimension="8" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ModuleStatus" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="P_GENERICO_TESTE" Family="NoFamily" Class="User">
+<Members>
+<Member Name="I" DataType="INT" Dimension="2" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="O" DataType="INT" Dimension="2" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ModuleStatus" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<Modules>
+<Module Name="Local" CatalogNumber="1756-L73" Vendor="1" ParentModule="Local" ParentModPortId="1">
+<Ports>
+<Port Id="1" Address="0" Type="ICP" Upstream="false"/>
+</Ports>
+</Module>
+<Module Name="_140T01BM01" CatalogNumber="CPX-FB36" Vendor="26" ProductType="12" ParentModule="Local" ParentModPortId="2"
+ SafetyEnabled="false">
+<Ports>
+<Port Id="2" Address="192.168.1.10" Type="Ethernet" Upstream="true"/>
+</Ports>
+<Communications>
+<Connections>
+<Connection Name="_200424662C642C65" RPI="10000" Type="StandardDataDriven" OutputSize="4" InputSize="8"
+ InputTagSuffix="I1" OutputTagSuffix="O1">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="_001A:CPX_FB36_TESTE:I:0">
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<ArrayMember Name="Data" DataType="SINT" Dimensions="4" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+</ArrayMember>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="_001A:CPX_FB36_TESTE:O:0">
+<ArrayMember Name="Data" DataType="SINT" Dimensions="4" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+</ArrayMember>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+</Module>
+<Module Name="_150T02BM01" CatalogNumber="CPX-FB36" Vendor="26" ProductType="12" ParentModule="Local" ParentModPortId="2">
+<Ports>
+<Port Id="2" Address="192.168.1.11" Type="Ethernet" Upstream="true"/>
+</Ports>
+<Communications>
+<Connections>
+<Connection Name="_200424662C642C65" RPI="10000" Type="StandardDataDriven" OutputSize="4" InputSize="8" InputTagSuffix="I1" OutputTagSuffix="O1">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="_001A:CPX_FB36_TESTE:I:0">
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<ArrayMember Name="Data" DataType="SINT" Dimensions="4" Radix="Decimal">
+</ArrayMember>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="_001A:CPX_FB36_TESTE:O:0">
+<ArrayMember Name="Data" DataType="SINT" Dimensions="4" Radix="Decimal">
+</ArrayMember>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+</Module>
+<Module Name="_150TT01MB01" CatalogNumber="1732E-IB16M12/A" Vendor="1" ProductType="7" ParentModule="Local" ParentModPortId="2">
+<Ports>
+<Port Id="1" Type="Ethernet" Upstream="true"/>
+</Ports>
+<Communications>
+<Connections>
+<Connection Name="InputData" RPI="20000" Type="Input">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:1732_D16:I:0">
+<DataValueMember Name="Fault" DataType="DINT" Radix="Binary" Value="2#0000_0000_0000_0000_0000_0000_0000_0000"/>
+<DataValueMember Name="Data" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+</Structure>
+</Data>
+</InputTag>
+</Connection>
+</Connections>
+</Communications>
+</Module>
+<Module Name="_140GPB01" CatalogNumber="1734-AENTR/A" Vendor="1" ProductType="12" ParentModule="Local" ParentModPortId="2">
+<Ports>
+<Port Id="1" Address="0" Type="PointIO" Upstream="false"/>
+<Port Id="2" Address="192.168.1.20" Type="Ethernet" Upstream="true"/>
+</Ports>
+<Communications>
+<Connections>
+<Connection Name="Output" RPI="20000" Type="Output">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:1734_7SLOT:I:0">
+<ArrayMember Name="Data" DataType="SINT" Dimensions="7" Radix="Binary">
+</ArrayMember>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:1734_7SLOT:O:0">
+<ArrayMember Name="Data" DataType="SINT" Dimensions="7" Radix="Binary">
+</ArrayMember>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+</Module>
+<Module Name="_140GPB01_FDI01" CatalogNumber="1734-IB8S/B" Vendor="1" ProductType="35" ParentModule="_140GPB01" ParentModPortId="1">
+<Ports>
+<Port Id="1" Address="1" Type="PointIO" Upstream="true"/>
+</Ports>
+</Module>
+<Module Name="_005GM01_A3" CatalogNumber="ETHERNET-MODULE" Vendor="1" ProductType="0" ParentModule="Local" ParentModPortId="2">
+<Ports>
+<Port Id="2" Address="192.168.1.30" Type="Ethernet" Upstream="true"/>
+</Ports>
+<Communications>
+<Connections>
+<Connection Name="Standard" RPI="20000" Type="Output">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:ETHERNET_MODULE_INT_4Bytes:I:0">
+<ArrayMember Name="Data" DataType="INT" Dimensions="2" Radix="Decimal">
+</ArrayMember>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:ETHERNET_MODULE_INT_4Bytes:O:0">
+<ArrayMember Name="Data" DataType="INT" Dimensions="2" Radix="Decimal">
+</ArrayMember>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+</Module>
+</Modules>
+<Tags>
+<Tag Name="_140T01BM01" Class="Standard" TagType="Base" DataType="P_FESTO_TESTE" Constant="false" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="_150T02BM01" Class="Standard" TagType="Base" DataType="P_FESTO_TESTE" Constant="false" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="_150TT01MB01" Class="Standard" TagType="Base" DataType="P_FESTO_TESTE" Constant="false" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="_140GPB01" Class="Standard" TagType="Base" DataType="P_POINT_TESTE" Constant="false" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="_005GM01_A3" Class="Standard" TagType="Base" DataType="P_GENERICO_TESTE" Constant="false" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="F_DI01_B1" TagType="Alias" Radix="Decimal" AliasFor="_140T01BM01.DI01.1" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="F_DI01_B9" TagType="Alias" Radix="Decimal" AliasFor="_140T01BM01.DI01.9" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sensor de teste]]>
+</Description>
+</Tag>
+<Tag Name="F_DI02_B1" TagType="Alias" Radix="Decimal" AliasFor="_140T01BM01.DI02.1" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="F2_OUT_B3" TagType="Alias" Radix="Decimal" AliasFor="_150T02BM01.Out.3" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="F2_OUT_B15" TagType="Alias" Radix="Decimal" AliasFor="_150T02BM01.Out.15" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="F2_DI03_B8" TagType="Alias" Radix="Decimal" AliasFor="_150T02BM01.DI03.8" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="AB_DI01_B2" TagType="Alias" Radix="Decimal" AliasFor="_150TT01MB01.DI01.2" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="P_I2_B0" TagType="Alias" Radix="Decimal" AliasFor="_140GPB01.I[2].0" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="P_O6_B1" TagType="Alias" Radix="Decimal" AliasFor="_140GPB01.O[6].1" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="P_DIRETO" TagType="Alias" Radix="Decimal" AliasFor="_140GPB01:1:I.Pt00Data" ExternalAccess="Read/Write">
+</Tag>
+<Tag Name="G_O1_B9" TagType="Alias" Radix="Decimal" AliasFor="_005GM01_A3.O[1].9" ExternalAccess="Read/Write">
+</Tag>
+</Tags>
+<Programs>
+<Program Name="MainProgram" MainRoutineName="MainRoutine" Class="Standard">
+<Routines>
+<Routine Name="L000_ATUALIZACAO_ENTRADA" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[CPS(_140T01BM01:I1.Data[0],_140T01BM01.DI01,2);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[CPS(_150T02BM01:I1.Data[0],_150T02BM01.DI01,2);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[CPS(_150TT01MB01:I.Data,_150TT01MB01.DI01,1);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[CPS(_140GPB01:I.Data[0],_140GPB01.I[0],7);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Text>
+<![CDATA[CPS(_005GM01_A3:I.Data[0],_005GM01_A3.I[0],2);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="L001_ATUALIZACAO_SAIDA" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[CPS(_140T01BM01.Out,_140T01BM01:O1.Data[0],4);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[CPS(_150T02BM01.Out,_150T02BM01:O1.Data[0],4);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[CPS(_140GPB01.O[0],_140GPB01:O.Data[0],7);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[CPS(_005GM01_A3.O[0],_005GM01_A3:O,2);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="L022_CIC_OP140T01" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[XIC(F_DI01_B1)XIC(F_DI01_B9)XIC(F_DI02_B1)XIC(F2_DI03_B8)XIC(AB_DI01_B2)XIC(P_I2_B0)XIC(P_DIRETO)OTE(F2_OUT_B3);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[OTE(F2_OUT_B15)OTE(P_O6_B1)OTE(G_O1_B9);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

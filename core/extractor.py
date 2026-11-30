@@ -12,12 +12,15 @@ atributos e do texto das rotinas, não da árvore completa).
 
 Também guarda o texto bruto (RLL) das rotinas de atualização de entrada/saída
 (nome contendo "ATUALIZA" ou "AGGIORNA" — os dois padrões observados no
-projeto), mais as definições de UDT e as tags base, usados por
+projeto), mais as definições de UDT (com tipo e dimensão de cada membro), as
+tags base e o tipo do "Data" de cada conexão de módulo (modules[..]["IOTags"]),
+usados por
 core.copy_resolver para achar o endereço físico real por trás de tags
 intermediárias copiadas do/para um módulo.
 """
 import re
 import time
+import xml.etree.ElementTree as ET
 
 ATTR_RE = re.compile(r'(\w+)="([^"]*)"')
 WORD_RE = re.compile(r'\w+')
@@ -26,6 +29,45 @@ UPDATE_ROUTINE_RE = re.compile(r'ATUALIZA|AGGIORNA', re.I)
 
 def parse_attrs(tag_text):
     return dict(ATTR_RE.findall(tag_text))
+
+
+def _module_io_tags(module_xml):
+    """
+    Tipos dos membros de primeiro nível das tags de E/S de um módulo, lidos do
+    bloco "Decorated" de cada conexão:
+        {"I1": {"Data": ("SINT", 4), "ConnectionFaulted": ("BOOL", None)},
+         "O1": {"Data": ("SINT", 4)}}
+    Dimensão None = membro escalar (ex.: ArmorBlock "I.Data" é um INT só).
+    O sufixo vem de InputTagSuffix/OutputTagSuffix da conexão; sem eles, "I"/"O".
+    Sem bloco Decorated (ou XML que não abre) -> {} e o resolver não arrisca.
+    """
+    try:
+        root = ET.fromstring(module_xml)
+    except ET.ParseError:
+        return {}
+    io_tags = {}
+    for conn in root.iter("Connection"):
+        for tag_el, suffix in (("InputTag", conn.get("InputTagSuffix") or "I"),
+                               ("OutputTag", conn.get("OutputTagSuffix") or "O")):
+            el = conn.find(tag_el)
+            if el is None:
+                continue
+            struct = el.find("Data[@Format='Decorated']/Structure")
+            if struct is None:
+                continue
+            membros = io_tags.setdefault(suffix, {})
+            for child in struct:
+                nome, tipo = child.get("Name"), child.get("DataType")
+                if not nome or not tipo:
+                    continue
+                if child.tag == "ArrayMember":
+                    try:
+                        membros[nome] = (tipo, int(child.get("Dimensions", "0")))
+                    except ValueError:
+                        continue
+                elif child.tag == "DataValueMember":
+                    membros[nome] = (tipo, None)
+    return io_tags
 
 
 def extract_l5x(path, progress_cb=None, log_cb=None):
@@ -70,6 +112,7 @@ def extract_l5x(path, progress_cb=None, log_cb=None):
                             "Vendor": attrs.get("Vendor", ""),
                             "ParentModule": attrs.get("ParentModule", ""),
                             "IP": None,
+                            "IOTags": {},
                         }
                         mode = None
                     continue
@@ -127,6 +170,7 @@ def extract_l5x(path, progress_cb=None, log_cb=None):
                         "Vendor": attrs.get("Vendor", ""),
                         "ParentModule": attrs.get("ParentModule", ""),
                         "IP": cur_ip,
+                        "IOTags": _module_io_tags(full_open),
                     }
                     mode = None
                     buf = []
@@ -165,7 +209,9 @@ def extract_l5x(path, progress_cb=None, log_cb=None):
                             dim = int(attrs.get("Dimension", "0"))
                         except ValueError:
                             dim = 0
-                        cur_dt_members.append({"Name": attrs["Name"], "Dim": max(1, dim)})
+                        cur_dt_members.append({"Name": attrs["Name"], "Dim": max(1, dim),
+                                               "DataType": attrs.get("DataType", ""),
+                                               "Dimension": dim})
 
             elif mode == "routine":
                 if "</Routine>" in line:

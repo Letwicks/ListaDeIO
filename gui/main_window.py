@@ -313,8 +313,10 @@ racks de segurança, switches Ethernet, HMIs, quadros de comando, links entre co
 módulo usa <b>dois-pontos</b> (<code>_005T02BM01:I1.Data[0].1</code>); um caminho com <b>ponto</b>
 (<code>_005T02BM01.DI01.1</code>) é uma tag de programa — mesmo quando tem o mesmo nome do módulo. Essas
 tags são espelhos, preenchidas por COP/CPS/MOV nas rotinas de atualização de entrada/saída ("ATUALIZA" ou
-"AGGIORNA"), e o programa calcula o endereço de módulo real a partir dessa cópia, usando a posição do
-membro dentro do tipo (UDT). Se não houver cópia que cubra o ponto, a linha fica com "(nao localizado)"
+"AGGIORNA"), e o programa calcula o endereço de módulo real a partir dessa cópia <b>em bytes</b>: a
+cópia liga tipos de tamanhos diferentes (ex.: <code>DI01</code> INT na tag, <code>Data</code> SINT[4] no
+módulo), então <code>_005T02BM01.DI01.9</code> vira <code>_005T02BM01:I1.Data[1].1</code>. Se não houver
+cópia que cubra o ponto, a linha fica com "(nao localizado)"
 e destacada em amarelo — o nome da tag interna nunca aparece nessa coluna.</li>
 </ol>
 

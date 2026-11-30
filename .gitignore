@@ -18,3 +18,6 @@ venv/
 *.xls
 *.csv
 Alarms.xml
+
+# Exceção: L5X SINTÉTICOS dos testes (sem dado de cliente). Não colocar L5X real aqui.
+!tests/fixtures/*.L5X

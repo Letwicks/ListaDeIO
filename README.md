@@ -49,10 +49,21 @@ arquivos temporários do processo de build e pode ser apagada.
 - `version.py` — número da versão (`VERSAO`), mostrado no título da janela e lido pelo pacote do apt.
 - `core/extractor.py` — leitura em streaming do L5X (módulos, tags alias, rastreamento de rotinas).
 - `core/builder.py` — regra de atribuição de estação a cada tag/módulo.
+- `core/copy_resolver.py` — endereço físico de tags-imagem preenchidas por COP/CPS/MOV nas
+  rotinas de atualização de E/S, convertido por bytes (FCA-903): ilhas Festo, ArmorBlock, Point I/O.
 - `core/excel_writer.py` — geração da planilha final.
 - `gui/` — interface PyQt6.
 - `theme.py`, `brand.py` — identidade visual Autolinx (mesma paleta/QSS do FaltGenerate e outras ferramentas).
 - `app.ico` — ícone gerado por `gerar_icone.py` a partir de `brand.app_icon()`.
+
+## Testes
+
+```
+python -m unittest discover -s tests -v
+```
+
+Usam só o L5X sintético de `tests/fixtures/` (sem dado de cliente). Nunca coloque um L5X
+real nessa pasta: o `.gitignore` abre exceção para `*.L5X` só ali.
 
 ## Linux (apt)
 
