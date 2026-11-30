@@ -4,4 +4,4 @@ Fica isolada aqui para ser lida pelo empacotamento (autolinx-repo) sem importar 
 e o título da janela a mostra em tempo de execução.
 """
 
-VERSAO = "1.0.0"
+VERSAO = "1.0.1"
