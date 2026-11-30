@@ -59,7 +59,7 @@ def build_rows(plc_key, modules, tags, tag_routines, update_routines_text=None,
     matched_modules = set()
     datatypes = datatypes or {}
     base_tags = base_tags or {}
-    copy_ranges = build_copy_ranges(update_routines_text or {}, tags, base_tags)
+    copy_ranges = build_copy_ranges(update_routines_text or {}, tags, base_tags, datatypes, modules)
     n_desconsiderados = 0
 
     for tag_name, tinfo in tags.items():
