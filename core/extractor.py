@@ -4,6 +4,7 @@ Extração em streaming de um arquivo L5X (exportação Studio 5000 / RSLogix500
   - modules: todos os <Module> configurados na árvore de I/O
   - tags: todas as <Tag TagType="Alias"> (Name, AliasFor, Description)
   - tag_routines: para cada tag, em quais rotinas (RLL) o nome dela aparece
+    na lógica (texto de <Comment> e <Description> dentro da rotina é ignorado)
 
 Não usa um parser XML completo (DOM) de propósito: os arquivos de origem podem
 passar de 70 MB, e um parse em streaming linha a linha é muito mais rápido e
@@ -25,10 +26,43 @@ import xml.etree.ElementTree as ET
 ATTR_RE = re.compile(r'(\w+)="([^"]*)"')
 WORD_RE = re.compile(r'\w+')
 UPDATE_ROUTINE_RE = re.compile(r'ATUALIZA|AGGIORNA', re.I)
+# abertura de <Comment ...> / <Description ...> (não pega <Comments>); grupo 2 = "/" se autofechada
+_TEXT_ONLY_OPEN_RE = re.compile(r'<(Comment|Description)(?=[\s>/])[^>]*?(/?)>')
 
 
 def parse_attrs(tag_text):
     return dict(ATTR_RE.findall(tag_text))
+
+
+def _code_part(line, skip):
+    """
+    Tira de uma linha de rotina o texto que está dentro de <Comment>…</Comment>
+    ou <Description>…</Description> (comentário de rung, descrição de rotina,
+    de bloco FBD etc.), que podem abrir e fechar na mesma linha ou atravessar
+    várias. Uma tag citada só ali não é uso na lógica.
+
+    skip: nome do elemento ainda aberto vindo da linha anterior ("Comment",
+    "Description") ou None. Devolve (texto fora desses elementos, novo skip).
+    """
+    if skip is None and "<Comment" not in line and "<Description" not in line:
+        return line, None
+    out = []
+    pos = 0
+    while True:
+        if skip is not None:
+            fim = line.find(f"</{skip}>", pos)
+            if fim < 0:
+                return "".join(out), skip
+            pos = fim + len(skip) + 3
+            skip = None
+        m = _TEXT_ONLY_OPEN_RE.search(line, pos)
+        if m is None:
+            out.append(line[pos:])
+            return "".join(out), None
+        out.append(line[pos:m.start()])
+        pos = m.end()
+        if m.group(2) != "/":
+            skip = m.group(1)
 
 
 def _module_io_tags(module_xml):
@@ -90,6 +124,7 @@ def extract_l5x(path, progress_cb=None, log_cb=None):
     cur_ip = None
     cur_routine_name = None
     cur_update_buf = None
+    cur_skip = None    # "Comment"/"Description" aberto dentro da rotina, ou None
     cur_dt_name = None
     cur_dt_members = None
     lines_done = 0
@@ -151,6 +186,7 @@ def extract_l5x(path, progress_cb=None, log_cb=None):
                         cur_update_buf = None
                         continue
                     mode = "routine"
+                    cur_skip = None
                     continue
                 else:
                     continue
@@ -224,7 +260,9 @@ def extract_l5x(path, progress_cb=None, log_cb=None):
                 if cur_update_buf is not None:
                     cur_update_buf.append(line)
                 if cur_routine_name:
-                    for tok in WORD_RE.findall(line):
+                    # comentário de rung / descrição não contam como uso da tag
+                    code, cur_skip = _code_part(line, cur_skip)
+                    for tok in WORD_RE.findall(code):
                         s = tag_routines.get(tok)
                         if s is None:
                             tag_routines[tok] = {cur_routine_name}

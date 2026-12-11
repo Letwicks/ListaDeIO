@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- L5X SINTÉTICO para testes do ListaDeIO: rastreio de rotinas ignorando comentário de rung
+     e descrição. Sem dado de cliente. Convenção dos nomes:
+       TAG_USO       usada de verdade só em R_USO; citada em comentários/descrições de R_COMENTARIO
+       TAG_COMENT_1L citada só num comentário de uma linha só
+       TAG_DESC      citada só em <Description> de rotina e de rung
+       TAG_APOS      usada no <Text> que vem na mesma linha depois de um comentário fechado
+       TAG_MEMBRO    só aparece em <Comments>/<Comment Operand> de tag (fora de rotina) e em R_USO -->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="24.02" TargetName="TESTE_COMENT" TargetType="Controller">
+<Controller Use="Target" Name="TESTE_COMENT" ProcessorType="1756-L73">
+<Tags>
+<Tag Name="BUF_IN" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Comments>
+<Comment Operand=".0">
+<![CDATA[TAG_MEMBRO]]>
+</Comment>
+</Comments>
+</Tag>
+<Tag Name="TAG_USO" TagType="Alias" Radix="Decimal" AliasFor="BUF_IN.0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[RESET EMERGENCIA]]>
+</Description>
+</Tag>
+<Tag Name="TAG_COMENT_1L" TagType="Alias" Radix="Decimal" AliasFor="BUF_IN.1" ExternalAccess="Read/Write"/>
+<Tag Name="TAG_DESC" TagType="Alias" Radix="Decimal" AliasFor="BUF_IN.2" ExternalAccess="Read/Write"/>
+<Tag Name="TAG_APOS" TagType="Alias" Radix="Decimal" AliasFor="BUF_IN.3" ExternalAccess="Read/Write"/>
+<Tag Name="TAG_MEMBRO" TagType="Alias" Radix="Decimal" AliasFor="BUF_IN.4" ExternalAccess="Read/Write"/>
+</Tags>
+<Programs>
+<Program Name="MainProgram" MainRoutineName="R_USO" Class="Standard">
+<Routines>
+<Routine Name="R_COMENTARIO" Type="RLL">
+<Description>
+<![CDATA[Rotina que so cita TAG_USO e TAG_DESC na descricao]]>
+</Description>
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[Word_aux[2].4 = TAG_USO 'RESET EMERGENCIA'
+(linha seguinte do comentario tambem cita TAG_USO)]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Word_aux[2].4)OTE(Saida_1);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment><![CDATA[uma linha so: TAG_COMENT_1L]]></Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Description><![CDATA[descricao de rung: TAG_DESC]]></Description>
+<Comment><![CDATA[fecha aqui TAG_USO]]></Comment><Text><![CDATA[XIC(TAG_APOS)OTE(Saida_2);]]></Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment/>
+<Text>
+<![CDATA[XIO(TAG_APOS)OTU(Saida_2);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="R_USO" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[XIC(TAG_USO)XIC(TAG_MEMBRO)OTE(Saida_3);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>
